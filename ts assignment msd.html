@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bytexl Navigation Bar</title>
+<style>
+  /* Reset some default styles */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f4f4;
+  }
+
+  /* Navbar container */
+  .navbar {
+    background-color: #222;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    height: 60px;
+    color: white;
+  }
+
+  /* Brand name */
+  .navbar .brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #00aaff;
+    cursor: default;
+  }
+
+  /* Navigation links container */
+  .navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+  }
+
+  /* Navigation links */
+  .navbar ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 12px;
+    transition: background-color 0.3s, color 0.3s;
+    border-radius: 4px;
+  }
+
+  .navbar ul li a:hover {
+    background-color: #00aaff;
+    color: #222;
+  }
+
+  /* Search container */
+  .navbar .search-container {
+    position: relative;
+  }
+
+  .navbar input[type="text"] {
+    padding: 6px 10px;
+    border-radius: 4px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    width: 180px;
+  }
+
+  .navbar button {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    border: none;
+    background: #00aaff;
+    color: white;
+    padding: 0 12px;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s;
+  }
+
+  .navbar button:hover {
+    background-color: #008fcc;
+  }
+
+  /* Responsive for smaller screens */
+  @media (max-width: 600px) {
+    .navbar {
+      flex-wrap: wrap;
+      height: auto;
+      padding: 10px 20px;
+    }
+
+    .navbar ul {
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+      margin: 10px 0;
+    }
+
+    .navbar .search-container {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .navbar input[type="text"] {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="brand">Bytexl</div>
+  <ul>
+    <li><a href="#home" onclick="navigateTo('home')">Home</a></li>
+    <li><a href="#about" onclick="navigateTo('about')">About</a></li>
+    <li><a href="#services" onclick="navigateTo('services')">Services</a></li>
+    <li><a href="#contact" onclick="navigateTo('contact')">Contact</a></li>
+  </ul>
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Search..." />
+    <button onclick="performSearch()">Search</button>
+  </div>
+</nav>
+
+<script>
+  function navigateTo(section) {
+    alert(`Navigate to: ${section}`);
+    // Replace alert with actual navigation logic if needed
+  }
+
+  function performSearch() {
+    const query = document.getElementById('searchInput').value.trim();
+    if (query) {
+      alert(`Searching for: ${query}`);
+      // Replace alert with actual search functionality if needed
+    } else {
+      alert('Please enter a search term');
+    }
+  }
+</script>
+
+</body>
+</html>
